@@ -1,6 +1,6 @@
 package {
     name = "binaryfmt_elf"
-    version = "0.2.0"
+    version = "0.2.1"
     license = "MIT"
     edition = "2026"
     description = "K1161 K 可执行链接格式 (系统互操作 / 程序与对象文件)"

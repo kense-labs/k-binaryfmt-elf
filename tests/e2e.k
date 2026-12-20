@@ -19,5 +19,7 @@ fn main() {
     check(small, 152, 4, 96); check(debug, 408, 7, 224);
     var other = binaryfmt_elf::Info { .. };
     assert(binaryfmt_elf::read_sections(debug, ".debug_line", "", other) == 0 && other.offset == 67 && other.size == 71);
+    var unterminated = str(""); unterminated.append(small); for j in 120..152 { if unterminated[j] == 0 { unterminated[j] = 65; } }
+    assert(binaryfmt_elf::read_sections(unterminated, ".text", "", other) != 0);
     check(small, 152, 4, 96); print("E2E OK");
 }
